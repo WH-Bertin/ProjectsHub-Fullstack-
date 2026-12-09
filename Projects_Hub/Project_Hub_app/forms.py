@@ -1,7 +1,19 @@
 from django import forms 
 from Project_Hub_app.models import Innovators,Investors
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
 
-# form of Users 
+
+#form to register user
+class RegistrationForm(UserCreationForm):
+    ROLE_CHOICES =[("innovator","Innovator"),("investor","Investor")]
+    role = forms.ChoiceField(choices=ROLE_CHOICES ,widget=forms.RadioSelect)
+    class Meta:
+        model = User 
+        fields =("username","email")
+
+
+# form of Users profiles
 class InnovatorsForm(forms.ModelForm):
     class Meta:
         model = Innovators 
