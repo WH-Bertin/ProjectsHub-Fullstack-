@@ -1,42 +1,139 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Project's Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'login/css/login.css' %}" />
 </head>
+
 <body>
-    <form method="post">
-  {% csrf_token %}
-  {{ user_form.as_p }}
 
-  <div id="innovator-fields">{{ innovator_form.as_p }}</div>
-  <div id="investor-fields">{{ investor_form.as_p }}</div>
+    <header class="login-topbar">
+        <span class="nav-brand">Project's Hub</span>
+        <a class="back-link" href="{% url 'index' %}">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back to landing
+        </a>
+    </header>
 
-  <button type="submit">Register</button>
-</form>
+    <main class="login-main">
+        <div class="login-card register-card">
 
-<script>
-  const sections = {
-    innovator: document.getElementById("innovator-fields"),
-    investor: document.getElementById("investor-fields"),
-  };
+            <div>
+                <h1 class="card-title">Join Project's Hub</h1>
+                <p class="card-subtitle">Create your account and choose how you'll use the platform.</p>
+            </div>
 
-  function toggle() {
-    const role = document.querySelector('input[name="role"]:checked')?.value;
-    for (const [name, div] of Object.entries(sections)) {
-      const active = name === role;
-      div.style.display = active ? "block" : "none";
-      div.querySelectorAll("input, textarea, select").forEach(el => {
-        el.disabled = !active;
-      });
-    }
-  }
+            <form class="login-form" method="post">
+                {% csrf_token %}
 
-  document.querySelectorAll('input[name="role"]').forEach(r =>
-    r.addEventListener("change", toggle)
-  );
-  toggle();
-</script>
+                {% if user_form.non_field_errors %}
+                    <p class="form-error">{{ user_form.non_field_errors.0 }}</p>
+                {% endif %}
+
+                <!-- Role picker -->
+                <div class="form-group">
+                    <span class="form-label">I am joining as</span>
+                    <div class="role-options">
+                        {% for radio in user_form.role %}
+                            <label class="role-option">
+                                {{ radio.tag }}
+                                <span>{{ radio.choice_label }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                    {% for error in user_form.role.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Account fields -->
+                <div class="form-grid">
+                    {% for field in user_form %}
+                        {% if field.name != "role" %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <p class="field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- Innovator fields -->
+                <div id="innovator-fields" class="profile-fields">
+                    <p class="section-label">Innovator details</p>
+                    <div class="form-grid">
+                        {% for field in innovator_form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <p class="field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Investor fields -->
+                <div id="investor-fields" class="profile-fields">
+                    <p class="section-label">Investor details</p>
+                    <div class="form-grid">
+                        {% for field in investor_form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <p class="field-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button class="btn-submit" type="submit">Create account</button>
+            </form>
+
+            <div class="card-footer-note">
+                <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="login-footer">
+        <p>© 2026 Project's Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const sections = {
+            innovator: document.getElementById("innovator-fields"),
+            investor: document.getElementById("investor-fields"),
+        };
+
+        function toggle() {
+            const role = document.querySelector('input[name="role"]:checked')?.value;
+            for (const [name, div] of Object.entries(sections)) {
+                const active = name === role;
+                div.style.display = active ? "block" : "none";
+                div.querySelectorAll("input, textarea, select").forEach(el => {
+                    el.disabled = !active;
+                });
+            }
+        }
+
+        document.querySelectorAll('input[name="role"]').forEach(r =>
+            r.addEventListener("change", toggle)
+        );
+        toggle();
+    </script>
 </body>
 </html>
