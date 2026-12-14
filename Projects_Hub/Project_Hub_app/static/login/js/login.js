@@ -6,7 +6,7 @@ const demoLinks = document.querySelectorAll('a[href="#"]');
 
 if (loginForm) {
   loginForm.addEventListener('submit', event => {
-    if (!emailInput.value.trim() || !passwordInput.value.trim()) {
+    if (!usernameInput.value.trim() || !passwordInput.value.trim()) {
       event.preventDefault();
       alert('Please enter both Username and password to sign in.');
       return;
