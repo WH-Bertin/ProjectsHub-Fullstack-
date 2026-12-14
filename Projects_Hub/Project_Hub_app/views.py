@@ -38,7 +38,7 @@ def register(request):
         if user_form.is_valid():
             role = user_form.cleaned_data["role"]
             profile_form = innovator_form if role == "innovator" else investor_form
-
+            
             if profile_form.is_valid():
                 with transaction.atomic():
                     user = user_form.save()
@@ -46,7 +46,7 @@ def register(request):
                     profile.user = user 
                     profile.save()
                     login(request,user)
-                    return redirect("index")
+                    return redirect("/")
     else:
         user_form = RegistrationForm()
         innovator_form = InnovatorsForm(prefix="innovator")
@@ -57,4 +57,4 @@ def register(request):
         "innovator_form": innovator_form,
         "investor_form" :investor_form
     }
-    return render(request , "index/index.html" , context)
+    return render(request , "login/register.html" , context)

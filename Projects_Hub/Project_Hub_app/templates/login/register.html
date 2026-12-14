@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <form method="post">
+  {% csrf_token %}
+  {{ user_form.as_p }}
+
+  <div id="innovator-fields">{{ innovator_form.as_p }}</div>
+  <div id="investor-fields">{{ investor_form.as_p }}</div>
+
+  <button type="submit">Register</button>
+</form>
+
+<script>
+  const sections = {
+    innovator: document.getElementById("innovator-fields"),
+    investor: document.getElementById("investor-fields"),
+  };
+
+  function toggle() {
+    const role = document.querySelector('input[name="role"]:checked')?.value;
+    for (const [name, div] of Object.entries(sections)) {
+      const active = name === role;
+      div.style.display = active ? "block" : "none";
+      div.querySelectorAll("input, textarea, select").forEach(el => {
+        el.disabled = !active;
+      });
+    }
+  }
+
+  document.querySelectorAll('input[name="role"]').forEach(r =>
+    r.addEventListener("change", toggle)
+  );
+  toggle();
+</script>
+</body>
+</html>

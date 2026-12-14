@@ -105,7 +105,16 @@
             <span class="nav-brand">Project's Hub</span>
             <ul class="footer-links">
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="{% url 'login' %}">Investor Login</a></li>
+                <li><!--<a href="{% url 'login' %}">Investor Login</a>-->
+                    {% if user.is_authenticated %}
+                    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link-button">Log out</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}">Sign in</a>
+                    {% endif %}
+                </li>
             </ul>
             <p class="footer-copy">© 2026 Project's Hub. All rights reserved.</p>
         </div>

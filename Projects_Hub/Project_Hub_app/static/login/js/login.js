@@ -1,6 +1,6 @@
 
 const loginForm = document.querySelector('.login-form');
-const emailInput = document.getElementById('email');
+const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
 const demoLinks = document.querySelectorAll('a[href="#"]');
 
@@ -8,11 +8,11 @@ if (loginForm) {
   loginForm.addEventListener('submit', event => {
     if (!emailInput.value.trim() || !passwordInput.value.trim()) {
       event.preventDefault();
-      alert('Please enter both email and password to sign in.');
+      alert('Please enter both Username and password to sign in.');
       return;
     }
 
-    alert('Signing in...');
+    //alert('Signing in...');
   });
 }
 

@@ -405,3 +405,18 @@ img {
     font-size: 14px;
     color: #5d5f5f;
 }
+
+.nav-link-button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #5d5f5f;
+    transition: color 0.15s;
+}
+.nav-link-button:hover { text-decoration: underline; }
