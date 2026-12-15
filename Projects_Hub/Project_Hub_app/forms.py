@@ -1,5 +1,5 @@
 from django import forms 
-from Project_Hub_app.models import Innovators,Investors
+from Project_Hub_app.models import Innovators,Investors,F_projects
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
 
@@ -24,4 +24,10 @@ class InvestorsForm(forms.ModelForm):
     class Meta:
         model = Investors 
         fields = ['company','location','tel']
+
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = F_projects 
+        fields = ['cardTag','matSymbol','cardTitle','cardDesc','avatar']
         

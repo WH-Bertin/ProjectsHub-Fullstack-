@@ -5,20 +5,12 @@ from django.core.exceptions  import ValidationError
 from django.core.validators import MinValueValidator,MaxValueValidator
 
 # Create your models here.
-class F_projects(models.Model): # model for featured projets
-    cardTag = models.CharField(max_length=15)
-    matSymbol = models.CharField(max_length =50)
-    cardTitle = models.CharField(max_length = 40)
-    cardDesc = models.CharField(max_length =500)
-    avatar = models.CharField(max_length = 5)
-    authorName = models.CharField (max_length = 20)
-
 
 class Innovators(models.Model):
     user = models.OneToOneField(User , on_delete=models.CASCADE , related_name="innovator")
     bio = models.TextField(max_length=500 , blank= True)
     location = models.CharField(max_length=30 , blank= True)
-    tel = models.IntegerField( blank=False)
+    tel = models.CharField( max_length= 15 ,blank=False)
 
     def clean(self):
         # checks if innovator has other investor profile
@@ -41,7 +33,7 @@ class Investors(models.Model):
                                  )
      company = models.CharField(max_length=20 , blank=True)
      location  = models.CharField(max_length=30 , blank=True)
-     tel = models.IntegerField( blank=False)
+     tel = models.CharField( max_length = 15 ,blank=False)
 
      def clean(self):
 
@@ -57,4 +49,25 @@ class Investors(models.Model):
 
      def __str__(self):
           return f"Investor: {self.user.username if self.user_id else "New innovator"}"
-     
+
+
+
+class F_projects(models.Model): # model for featured projets
+    authorName = models.ForeignKey(
+         Innovators ,
+         on_delete=models.CASCADE,
+         related_name='posts'
+    )
+    cardTag = models.CharField(max_length=15)
+    matSymbol = models.CharField(max_length =50,blank=True ,default="trending_up")
+    cardTitle = models.CharField(max_length = 40)
+    cardDesc = models.CharField(max_length =500)
+    avatar = models.CharField(max_length = 5,blank=True ,default='AM')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+         ordering = ["-created_at"]
+
+    def __str__(self):
+         return self.cardTitle 
