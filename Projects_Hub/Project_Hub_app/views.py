@@ -102,3 +102,23 @@ def post_create(request,innovators_id):
     }
     return render(request,"profile/post_form.html",context)
 
+
+def post_update(request,pk):
+    post = get_object_or_404(F_projects ,pk =pk)
+
+    if request.method == "POST":
+        form = PostForm(request.POST , instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect("post_detail",pk = post.pk)
+        else:
+            form = PostForm(instance=post)
+
+        context ={
+            "form":form ,
+            "action":"Update",
+            "authorName": post.authorName
+        }
+        return render(request,"profile/post_form.html",context)
+
+
