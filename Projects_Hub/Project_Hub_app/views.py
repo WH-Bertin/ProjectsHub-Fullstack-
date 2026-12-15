@@ -62,11 +62,11 @@ def register(request):
 #post views logic 
 
 def post_list(request):
-    posts = F_projects.objects.select_related(authorName)
+    posts = F_projects.objects.select_related("authorName")
     context = {"posts":posts}
     return render(request,"admin/admin.html",context)
 
-def user_posts(request):
+def user_posts(request,innovators_id):
     authorName = get_object_or_404(Innovators ,pk = innovators_id)
     posts = authorName.posts.all()
     context = {
@@ -75,7 +75,7 @@ def user_posts(request):
     }
     return render(request,"profile/user_posts.html",context)
 
-def post_detail(request):
+def post_detail(request, pk):
     post = get_object_or_404(F_projects ,pk = pk)
     context = {
         "post":post
