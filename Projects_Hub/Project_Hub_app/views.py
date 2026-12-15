@@ -121,4 +121,15 @@ def post_update(request,pk):
         }
         return render(request,"profile/post_form.html",context)
 
+def post_delete(request,pk):
+    post = get_object_or_404(F_projects , pk=pk)
 
+    if request.method =="POST":
+        author_id = post.authorName.pk
+        post.delete()
+        return redirect("user_posts",innovators_id=author_id)
+
+    context = {
+        "post":post
+    }
+    return render(request,"profile/post_form.html",context)
