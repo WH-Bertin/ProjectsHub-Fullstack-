@@ -5,7 +5,7 @@ from .models import F_projects,Innovators,Investors
 from django.contrib.auth.models import User 
 from django.db import transaction
 from django.contrib.auth import login
-from .forms import RegistrationForm,InnovatorsForm,InvestorsForm
+from .forms import RegistrationForm,InnovatorsForm,InvestorsForm,PostForm
 
 # Create your views here.
 
@@ -58,3 +58,47 @@ def register(request):
         "investor_form" :investor_form
     }
     return render(request , "login/register.html" , context)
+
+#post views logic 
+
+def post_list(request):
+    posts = F_projects.objects.select_related(authorName)
+    context = {"posts":posts}
+    return render(request,"admin/admin.html",context)
+
+def user_posts(request):
+    authorName = get_object_or_404(Innovators ,pk = innovators_id)
+    posts = authorName.posts.all()
+    context = {
+        "authorName":authorName ,
+        "posts":posts
+    }
+    return render(request,"profile/user_posts.html",context)
+
+def post_detail(request):
+    post = get_object_or_404(F_projects ,pk = pk)
+    context = {
+        "post":post
+    }
+    return render(request ,"profile/post_detail",context)
+
+def post_create(request,innovators_id):
+    authorName = get_object_or_404(Innovators , pk = innovators_id)
+
+    if request.method =="POST":
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.authorName = authorName
+            post.save()
+            return redirect("post_detail",pk =post.pk)
+        else:
+            form = PostForm()
+
+    context ={
+        "form":form ,
+        "action": "write" ,
+        "authorName":authorName
+    }
+    return render(request,"profile/post_form.html",context)
+
