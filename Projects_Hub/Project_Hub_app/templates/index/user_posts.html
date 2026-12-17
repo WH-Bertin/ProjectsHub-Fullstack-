@@ -65,7 +65,7 @@
                         <a class="btn btn-primary" href="{% url 'post_detail' post.pk %}">View details</a>
                         {% if is_owner %}
                             <!-- step 5 -->
-                            <a class="btn btn-outline" href="#">Edit</a>
+                            <a class="btn btn-outline" href="{% url 'post_update' post.pk %}">Edit</a>
                             <!-- step 6 -->
                             <a class="btn btn-outline" href="#">Delete</a>
                         {% endif %}

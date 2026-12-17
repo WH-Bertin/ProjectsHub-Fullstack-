@@ -54,7 +54,7 @@
             {% if is_owner %}
             <div class="detail-actions">
                 <!-- step 5 -->
-                <a class="btn btn-primary" href="#">Edit</a>
+                <a class="btn btn-primary" href="{% url 'post_update' post.pk %}">Edit</a>
                 <!-- step 6 -->
                 <a class="btn btn-outline" href="#">Delete</a>
             </div>

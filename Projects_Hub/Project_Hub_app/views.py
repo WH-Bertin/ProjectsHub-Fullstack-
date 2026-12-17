@@ -129,23 +129,32 @@ def post_create(request):
     return render(request,"index/post_form.html",context)
 
 
-def post_update(request,pk):
+def get_own_post(request,pk):
     post = get_object_or_404(F_projects ,pk =pk)
+    if post.authorName.user_id != request.user.id :
+        raise PermissionDenied
+    return post
+
+
+@login_required
+def post_update(request,pk):
+    post = get_own_post(request,pk)
 
     if request.method == "POST":
         form = PostForm(request.POST , instance=post)
         if form.is_valid():
             form.save()
             return redirect("post_detail",pk = post.pk)
-        else:
-            form = PostForm(instance=post)
+    else:
+        form = PostForm(instance=post)
 
-        context ={
+    context ={
             "form":form ,
             "action":"Update",
             "authorName": post.authorName
         }
-        return render(request,"index/post_form.html",context)
+    return render(request,"index/post_form.html",context)
+
 
 def post_delete(request,pk):
     post = get_object_or_404(F_projects , pk=pk)
