@@ -67,7 +67,7 @@
                             <!-- step 5 -->
                             <a class="btn btn-outline" href="{% url 'post_update' post.pk %}">Edit</a>
                             <!-- step 6 -->
-                            <a class="btn btn-outline" href="#">Delete</a>
+                            <a class="btn btn-outline" href="{% url 'post_delete' post.pk %}">Delete</a>
                         {% endif %}
                     </div>
                 </article>

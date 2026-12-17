@@ -155,9 +155,9 @@ def post_update(request,pk):
         }
     return render(request,"index/post_form.html",context)
 
-
+@login_required
 def post_delete(request,pk):
-    post = get_object_or_404(F_projects , pk=pk)
+    post = get_own_post(request,pk)
 
     if request.method =="POST":
         author_id = post.authorName.pk
@@ -167,4 +167,4 @@ def post_delete(request,pk):
     context = {
         "post":post
     }
-    return render(request,"index/post_form.html",context)
+    return render(request,"index/post_delete.html",context)
