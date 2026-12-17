@@ -370,6 +370,8 @@ img {
 .site-footer {
     background-color: #f9f9f9;
     border-top: 1px solid #000000;
+    position: sticky;
+    bottom: 0;
 }
 
 .footer-inner {
@@ -420,3 +422,65 @@ img {
     transition: color 0.15s;
 }
 .nav-link-button:hover { text-decoration: underline; }
+
+/* --- Student home ----------------------------------------- */
+.student-hero {
+    padding: 96px 0 64px;
+    border-bottom: 1px solid #000000;
+}
+
+.student-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #5d5f5f;
+    margin-bottom: 16px;
+}
+
+.student-hero .hero-desc {
+    max-width: 640px;
+}
+
+.student-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 64px 0 96px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 32px;
+    border: 1px solid #000000;
+    border-radius: 0.75rem;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #5d5f5f;
+}
+
+.stat-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000000;
+}
+
+.stat-value-text {
+    font-size: 20px;
+}
+
+
+@media (max-width: 600px) {
+    .student-stats {
+        grid-template-columns: 1fr;
+    }
+}

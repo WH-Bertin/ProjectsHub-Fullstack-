@@ -21,7 +21,14 @@
                 <li><a class="nav-link nav-link-active" href="#">Home</a></li>
                 <li><a class="nav-link" href="#projects">Projects</a></li>
                 <li><a class="nav-link" href="{% url 'login' %}">Investor</a></li>
-                <li><a class="nav-link" href="#">Student</a></li>
+                <li><a class="nav-link" href="{% url 'student_home' %}">Student</a></li>
+               <!---- <li>
+                    {% if user.is_authenticated %}
+                        <a class="nav-link" href="">AP</a>
+                    {% else %}
+                    
+                    {% endif %}
+                </li> --->
             </ul>
         </div>
     </header>

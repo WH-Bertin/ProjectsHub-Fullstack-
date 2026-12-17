@@ -6,11 +6,14 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.contrib.auth import login
 from .forms import RegistrationForm,InnovatorsForm,InvestorsForm,PostForm
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
 
 def  index (request):
-    projects = F_projects.objects.all().values()
+    #projects = F_projects.objects.all().values()
+    projects = F_projects.objects.all().select_related("authorName__user")
     template = loader.get_template('index/index.html')
     context = {
         'projects': projects ,
@@ -59,6 +62,21 @@ def register(request):
     }
     return render(request , "login/register.html" , context)
 
+#student home page 
+@login_required
+def student_home(request):
+    try:
+        innovator = request.user.innovator
+    except Innovators.DoesNotExist:
+        return redirect("index") 
+
+    context = {
+        "innovators":innovator ,
+        "post_count": innovator.posts.count()
+    }
+    return render(request,"index/student_home.html" , context)
+
+
 #post views logic 
 
 def post_list(request):
@@ -80,7 +98,7 @@ def post_detail(request, pk):
     context = {
         "post":post
     }
-    return render(request ,"profile/post_detail",context)
+    return render(request ,"index/post_detail.html",context)
 
 def post_create(request,innovators_id):
     authorName = get_object_or_404(Innovators , pk = innovators_id)
@@ -100,7 +118,7 @@ def post_create(request,innovators_id):
         "action": "write" ,
         "authorName":authorName
     }
-    return render(request,"profile/post_form.html",context)
+    return render(request,"index/post_form.html",context)
 
 
 def post_update(request,pk):
@@ -119,7 +137,7 @@ def post_update(request,pk):
             "action":"Update",
             "authorName": post.authorName
         }
-        return render(request,"profile/post_form.html",context)
+        return render(request,"index/post_form.html",context)
 
 def post_delete(request,pk):
     post = get_object_or_404(F_projects , pk=pk)
@@ -132,4 +150,4 @@ def post_delete(request,pk):
     context = {
         "post":post
     }
-    return render(request,"profile/post_form.html",context)
+    return render(request,"index/post_form.html",context)
