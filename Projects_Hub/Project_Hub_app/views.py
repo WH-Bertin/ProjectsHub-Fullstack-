@@ -71,7 +71,7 @@ def student_home(request):
         return redirect("index") 
 
     context = {
-        "innovators":innovator ,
+        "innovator":innovator ,
         "post_count": innovator.posts.count()
     }
     return render(request,"index/student_home.html" , context)
@@ -89,9 +89,10 @@ def user_posts(request,innovators_id):
     posts = authorName.posts.all()
     context = {
         "authorName":authorName ,
-        "posts":posts
+        "posts":posts,
+        "is_owner": request.user.is_authenticated and authorName.user_id == request.user.id ,
     }
-    return render(request,"profile/user_posts.html",context)
+    return render(request,"index/user_posts.html",context)
 
 def post_detail(request, pk):
     post = get_object_or_404(F_projects ,pk = pk)
