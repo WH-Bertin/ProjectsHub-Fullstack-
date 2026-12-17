@@ -95,24 +95,31 @@ def user_posts(request,innovators_id):
     return render(request,"index/user_posts.html",context)
 
 def post_detail(request, pk):
-    post = get_object_or_404(F_projects ,pk = pk)
+    post = get_object_or_404(F_projects.objects.select_related("authorName__user") ,pk = pk)
     context = {
-        "post":post
+        "post":post,
+        "is_owner": request.user.is_authenticated and post.authorName.user_id == request.user.id ,
     }
     return render(request ,"index/post_detail.html",context)
 
-def post_create(request,innovators_id):
-    authorName = get_object_or_404(Innovators , pk = innovators_id)
+@login_required
+def post_create(request):
+    #authorName = get_object_or_404(Innovators , pk = innovators_id)
+    try:
+        authorName = request.user.innovator
+    except Innovators.DoesNotExist:
+        return redirect("index")
 
     if request.method =="POST":
         form = PostForm(request.POST)
         if form.is_valid():
             post = form.save(commit=False)
             post.authorName = authorName
+            post.avatar = authorName.user.username[:2].upper()
             post.save()
             return redirect("post_detail",pk =post.pk)
-        else:
-            form = PostForm()
+    else:
+        form = PostForm()
 
     context ={
         "form":form ,

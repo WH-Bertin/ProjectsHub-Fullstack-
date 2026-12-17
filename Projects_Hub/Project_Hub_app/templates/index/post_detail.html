@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ post.cardTitle }} | Project's Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'index/css/index.css' %}" />
+</head>
+
+<body class="page-student">
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="nav-brand" href="{% url 'index' %}">Project's Hub</a>
+            <ul class="nav-links">
+                <li><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                <li><a class="nav-link nav-link-active" href="{% url 'student_home' %}">Student</a></li>
+                <li>
+                    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link-button">Log out</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <article class="post-detail">
+
+            <a class="back-link" href="{% url 'user_posts' post.authorName.pk %}">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to posts
+            </a>
+
+            <div class="card-tag-row">
+                <span class="card-tag">{{ post.cardTag }}</span>
+                <span class="material-symbols-outlined card-icon">{{ post.matSymbol }}</span>
+            </div>
+
+            <h1 class="hero-title">{{ post.cardTitle }}</h1>
+
+            <div class="post-detail-desc">{{ post.cardDesc|linebreaks }}</div>
+
+            <div class="card-author">
+                <div class="avatar">{{ post.avatar }}</div>
+                <span class="author-name">{{ post.authorName.user.username }}</span>
+            </div>
+
+            {% if is_owner %}
+            <div class="detail-actions">
+                <!-- step 5 -->
+                <a class="btn btn-primary" href="#">Edit</a>
+                <!-- step 6 -->
+                <a class="btn btn-outline" href="#">Delete</a>
+            </div>
+            {% endif %}
+
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="nav-brand">Project's Hub</span>
+            <p class="footer-copy">© 2026 Project's Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

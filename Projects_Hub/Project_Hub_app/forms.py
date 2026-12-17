@@ -29,5 +29,5 @@ class InvestorsForm(forms.ModelForm):
 class PostForm(forms.ModelForm):
     class Meta:
         model = F_projects 
-        fields = ['cardTag','matSymbol','cardTitle','cardDesc','avatar']
+        fields = ['cardTag','matSymbol','cardTitle','cardDesc']
         
