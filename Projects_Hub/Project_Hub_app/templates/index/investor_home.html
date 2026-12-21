@@ -17,15 +17,16 @@
     <header class="admin-header">
         <div class="admin-header-inner">
             <div class="admin-brand">
-                <span class="brand-name">Project's Hub</span>
+                <a href="{% url 'index' %}">
+                <span class="brand-name">Project's Hub</span></a>
                 <span class="brand-divider"></span>
                 <span class="brand-page">Investor Panel</span>
             </div>
             <nav>
-                <a class="admin-logout" href="index.html">
-                    <span class="material-symbols-outlined">logout</span>
-                    Logout
-                </a>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                  <button type="submit" class="admin-logout"><span class="material-symbols-outlined">logout</span>Log out</button>
+            </form>
             </nav>
         </div>
     </header>
@@ -127,14 +128,18 @@
         <div class="admin-footer-inner">
             <span class="brand-name">Project's Hub</span>
             <p class="footer-copy">© 2026 Project's Hub. All rights reserved.</p>
-            <a class="admin-logout" href="index.html">
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                  <button type="submit" class="admin-logout"><span class="material-symbols-outlined">logout</span>Log out</button>
+            </form>
+           <!---- <a class="admin-logout" href="index.html">
                 <span class="material-symbols-outlined">logout</span>
                 Logout
-            </a>
+            </a> -->
         </div>
     </footer>
 
-    <script src="admin.js" defer></script>
+    <script src="{% static 'index/js/investor_home.js' %}" defer></script>
 </body>
 </html>
 

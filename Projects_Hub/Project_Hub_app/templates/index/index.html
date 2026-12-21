@@ -18,17 +18,21 @@
         <div class="nav-inner">
             <span class="nav-brand">Project's Hub</span>
             <ul class="nav-links">
-                <li><a class="nav-link nav-link-active" href="#">Home</a></li>
+                <li><a class="nav-link nav-link-active" href="#projects">Home</a></li>
                  {% if user.is_authenticated %}
-                    <li><a class="nav-link" href="{% url 'investor_home' %}">Projects</a></li>
+                    {% if user.investor %}
+                        <li><a class="nav-link" href="{% url 'investor_home' %}">Projects</a></li>
+                    {% elif user.innovator %}
+                        <li><a class="nav-link" href="{% url 'student_home' %}">Student</a></li>
+                    {% endif %}
                 {% else %}
-                    <li><a class="nav-link" href="{% url 'login' %}">Investor</a></li>
+                    <li><a class="nav-link" href="{% url 'login' %}">Login</a></li>
                    <!--<li><a class="nav-link" href="#projects">Projects</a></li> -->
                 {% endif %}
                 
-                
+                <!----
                 <li><a class="nav-link" href="{% url 'student_home' %}">Student</a></li>
-               <!---- <li>
+                <li>
                     {% if user.is_authenticated %}
                         <a class="nav-link" href="">AP</a>
                     {% else %}
@@ -50,8 +54,15 @@
                     university brilliance and institutional backing.
                 </p>
                 <div class="hero-cta">
-                    <a class="btn btn-primary" href="#projects">Browse projects</a>
-                    <a class="btn btn-outline" href="{% url 'login' %}">I'm an investor</a>
+                    {% if user.investor %}
+                        <a class="btn btn-primary" href="{% url 'investor_home' %}">Browse projects</a>
+                    {% elif user.innovator %}
+                        <a class="btn btn-primary" href="{% url 'post_create'%}">Post Project</a>
+                    {% elif not user.is_authenticated %}
+                        <a class="btn btn-primary" href="#projects">Browse projects</a>
+                        <a class="btn btn-outline" href="{% url 'login' %}">I'm an investor</a>
+                    {% endif %}
+                    
                 </div>
             </div>
             <div class="hero-image-wrap">
@@ -107,7 +118,11 @@
                 Join 500+ institutional investors already discovering premium deal flow
                 directly from top-tier universities.
             </p>
-            <a class="btn btn-primary" href="{% url 'login' %}">Create Investor Profile</a>
+            {% if user.is_authenticated %}
+            <a class="btn btn-primary" href="{% url 'investor_home' %}">Invest </a>
+            {% else %}
+            <a class="btn btn-primary" href="{% url 'register' %}">Create Investor Profile</a>
+            {% endif %}
         </section>
 
     </main>
