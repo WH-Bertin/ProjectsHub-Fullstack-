@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investor Panel - Project's Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'index/css/investor_home.css' %}" />
+</head>
+
+<body>
+
+    <!-- Fixed top bar -->
+    <header class="admin-header">
+        <div class="admin-header-inner">
+            <div class="admin-brand">
+                <span class="brand-name">Project's Hub</span>
+                <span class="brand-divider"></span>
+                <span class="brand-page">Investor Panel</span>
+            </div>
+            <nav>
+                <a class="admin-logout" href="index.html">
+                    <span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- Page heading -->
+        <section class="page-head">
+            <h1 class="page-title">Investor Dashboard</h1>
+            <p class="page-subtitle"> Welcome, {{user.username}}  look for new projects.</p>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="stat-grid">
+
+            <div class="stat-card">
+                <div class="stat-card-head">
+                    <span class="stat-label">Total Projects</span>
+                    <span class="material-symbols-outlined">folder_open</span>
+                </div>
+                <div class="stat-number">{{post_count}}</div>
+                <div class="stat-bar">
+                    <div class="stat-fill" style="width: 75%"></div>
+                </div>
+            </div>
+
+    <!----      <div class="stat-card">
+                <div class="stat-card-head">
+                    <span class="stat-label">Active Investors</span>
+                    <span class="material-symbols-outlined">groups</span>
+                </div>
+                <div class="stat-number">8</div>
+                <div class="stat-bar">
+                    <div class="stat-fill" style="width: 40%"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-head">
+                    <span class="stat-label">Pending Approvals</span>
+                    <span class="material-symbols-outlined">pending_actions</span>
+                </div>
+                <div class="stat-number-error">3</div>
+                <div class="stat-bar">
+                    <div class="stat-fill-error" style="width: 25%"></div>
+                </div>
+            </div> -->
+
+        </section>
+
+        <!-- Projects Table -->
+        <section>
+            <div class="table-section-head">
+                <h2 class="table-section-title">Recent Projects</h2>
+                <span class="filter-badge">Filtered: All</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Student</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr>
+                            <td>
+                                <div class="cell-title">{{post.cardTitle}}</div>
+                                <div class="cell-meta">{{post.avatar}}· Submission: ({{post.updated_at}})</div>
+                            </td>
+                            <td>{{ post.authorName.user }}</td>
+                            <td><span class="status-badge status-${item.status}">Submitted</span></td>
+                            <td>
+                                <div class="action-links">
+                                <a class="action-link" href="#">Approve</a>
+                                <a class="action-link" href="#">View</a>
+                                <!--<a class="action-danger" href="#">Delete</a>-->
+                                </div>
+                            </td>
+                        </tr>
+                       {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="load-more-wrap">
+                <button class="btn-load">Load More Projects</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+        <div class="admin-footer-inner">
+            <span class="brand-name">Project's Hub</span>
+            <p class="footer-copy">© 2026 Project's Hub. All rights reserved.</p>
+            <a class="admin-logout" href="index.html">
+                <span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+        </div>
+    </footer>
+
+    <script src="admin.js" defer></script>
+</body>
+</html>
+

@@ -19,8 +19,14 @@
             <span class="nav-brand">Project's Hub</span>
             <ul class="nav-links">
                 <li><a class="nav-link nav-link-active" href="#">Home</a></li>
-                <li><a class="nav-link" href="#projects">Projects</a></li>
-                <li><a class="nav-link" href="{% url 'login' %}">Investor</a></li>
+                 {% if user.is_authenticated %}
+                    <li><a class="nav-link" href="{% url 'investor_home' %}">Projects</a></li>
+                {% else %}
+                    <li><a class="nav-link" href="{% url 'login' %}">Investor</a></li>
+                   <!--<li><a class="nav-link" href="#projects">Projects</a></li> -->
+                {% endif %}
+                
+                
                 <li><a class="nav-link" href="{% url 'student_home' %}">Student</a></li>
                <!---- <li>
                     {% if user.is_authenticated %}
@@ -70,22 +76,22 @@
             </div>
 
             <div class="card-grid">
-                {% for x in projects %}
+                {% for post in projects %}
                 <article class="card">
                     <div>
                         <div class="card-tag-row">
-                            <span class="card-tag">{{ x.cardTag }}</span>
-                            <span class="material-symbols-outlined card-icon">{{ x.matSymbol }}</span>
+                            <span class="card-tag">{{ post.cardTag }}</span>
+                            <span class="material-symbols-outlined card-icon">{{ post.matSymbol }}</span>
                         </div>
-                        <h3 class="card-title">{{ x.cardTitle }}</h3>
-                        <p class="card-desc">{{ x.cardDesc }}</p>
+                        <h3 class="card-title">{{ post.cardTitle }}</h3>
+                        <p class="card-desc">{{ post.cardDesc }}</p>
                         <div class="card-author">
-                            <div class="avatar">{{ x.avatar }}</div>
-                            <span class="author-name">{{ x.authorName }}</span>
+                            <div class="avatar">{{ post.avatar }}</div>
+                            <span class="author-name">{{ post.authorName.user }}</span>
                         </div>
                     </div>
                     <div class="card-actions">
-                        <a class="btn btn-primary" href="{% url 'post_detail' x.pk %}">VIEW DETAILS</a>
+                        <a class="btn btn-primary" href="{% url 'post_detail' post.pk %}">VIEW DETAILS</a>
                         <a class="btn btn-outline" href="login.html">CONTACT INVESTOR</a>
                     </div>
                 </article>

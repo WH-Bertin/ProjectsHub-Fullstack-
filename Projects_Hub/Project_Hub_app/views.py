@@ -168,3 +168,19 @@ def post_delete(request,pk):
         "post":post
     }
     return render(request,"index/post_delete.html",context)
+
+#Investors views 
+
+@login_required
+def investor_home(request):
+    try:
+        investor = request.user.investor 
+    except Investors.DoesNotExist:
+        return redirect('index')
+
+    context ={
+        "investor":investor,
+        "posts": F_projects.objects.all(),
+        "post_count":F_projects.objects.all().count(),
+    }
+    return render(request,"index/investor_home.html",context)
