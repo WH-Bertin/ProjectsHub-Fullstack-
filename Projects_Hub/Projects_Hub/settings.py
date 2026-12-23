@@ -134,7 +134,7 @@ MAILERS = {
     },
 }
 
-REST_FRAMEWORK ={
+REST_FRAMEWORK = {
     #who is calling? jwt for api and session for browserable api
     "DEFAULT_AUTHENTICATION_CLASSES":[
         "rest_framework_simplejwt.authentication.JWTAuthentication",
@@ -160,11 +160,11 @@ REST_FRAMEWORK ={
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
     ],
-    "DEFAULT_THROTTLE_RATES": ["anon":"60/minute", "user": "300/minute"] ,
+    "DEFAULT_THROTTLE_RATES": [ "anon":"60/minute", "user": "300/minute",] ,
 
     # describes the API for the documentation page 
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-}
+    }
 
 #Token life time and documentation 
 
