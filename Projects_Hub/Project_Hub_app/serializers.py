@@ -5,6 +5,7 @@ from .models import F_projects,Innovators,Investors
 
 class F_projectsSerializer(serializers.ModelSerializer):
     # show author username never accept it as input 
+    
     authorName = serializers.ReadOnlyField(source="authorName.username")
     avatar = serializers.SerializerMethodField()
 

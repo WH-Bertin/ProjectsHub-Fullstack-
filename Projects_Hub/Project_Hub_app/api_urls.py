@@ -7,9 +7,9 @@ from . import api_views
 router = DefaultRouter()
 router.register("posts",api_views.F_projectsViewSet,basename ="posts")
 
-urlpatterns ={
+urlpatterns =[
     path("",include(router.urls)),
     path("me",api_views.me ,name = "me"),
     path("token/",TokenObtainPairView.as_view() ,name="token"),
     path("token/refresh", TokenRefreshView.as_view(),name ="token_refresh"),
-}
+]

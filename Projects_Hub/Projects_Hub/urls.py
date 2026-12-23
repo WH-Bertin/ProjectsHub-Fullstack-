@@ -22,12 +22,10 @@ from drf_spectacular.views import (SpectacularAPIView,SpectacularSwaggerView)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('Project_Hub_app.urls')),
-    path('login/', auth_views.LoginView.as_view(
-             template_name = "login/login.html",
-             redirect_authenticated_user= True 
-             )
-        ,name='login'
-        ),
+        path('login/', auth_views.LoginView.as_view(
+        template_name = "login/login.html",
+        redirect_authenticated_user= True 
+    ) ,name='login'),
     path('logout',auth_views.LogoutView.as_view(),name='logout'),
 
     #Api urls 

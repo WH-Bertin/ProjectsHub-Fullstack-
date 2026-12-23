@@ -143,7 +143,7 @@ REST_FRAMEWORK = {
 
     #what may do, deny by default ,each view opens what it needs
     "DEFAULT_PERMISSION_CLASSES":[
-        "rest_framework.permissions.IsAuntenticated",
+        "rest_framework.permissions.IsAuthenticated",
     ],
 
     # the version is part of the adress 
@@ -160,7 +160,7 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
     ],
-    "DEFAULT_THROTTLE_RATES": [ "anon":"60/minute", "user": "300/minute",] ,
+    "DEFAULT_THROTTLE_RATES": { "anon":"60/minute", "user": "300/minute",} ,
 
     # describes the API for the documentation page 
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
