@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from datetime import timedelta 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -38,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'Project_Hub_app',
+    'rest_framework',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -129,4 +132,50 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+REST_FRAMEWORK ={
+    #who is calling? jwt for api and session for browserable api
+    "DEFAULT_AUTHENTICATION_CLASSES":[
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+
+    #what may do, deny by default ,each view opens what it needs
+    "DEFAULT_PERMISSION_CLASSES":[
+        "rest_framework.permissions.IsAuntenticated",
+    ],
+
+    # the version is part of the adress 
+    "DEFAULT_VERSIONING_CLASSES": "rest_framework.versioning.URLPathVersioning",
+    "ALLOWED_VERSIONS": ["v1"],
+    "DEFAULT_VERSION": "v1", #used by pages without a version 
+
+    #pagination 
+    "DEFAULT_PAGINATION_CLASS":"rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 2 ,
+
+    # limit how often a client may call api 
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": ["anon":"60/minute", "user": "300/minute"] ,
+
+    # describes the API for the documentation page 
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+#Token life time and documentation 
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes =30),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days =1),
+}
+
+#title on documentation page
+SPECTACULAR_SETTINGS = {
+    "TITLE":"Projects_Hub API" ,
+    "DESCRIPTION":" USers,Profiles(Investor ,Innovator),Projects",
+    "VERSION":"1.0.0",
 }
