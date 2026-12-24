@@ -13,6 +13,7 @@ class F_projectsSerializer(serializers.ModelSerializer):
         model = F_projects 
         fields = ["id","cardTitle","cardDesc","avatar","created_at","updated_at","authorName"]
 
+    # method syntax get_<field>
     def get_avatar(self,obj):
         if obj.authorName and getattr(obj.authorName,"user",None):
             return obj.authorName.user.username[:2].upper()

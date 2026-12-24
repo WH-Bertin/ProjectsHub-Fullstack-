@@ -33,5 +33,5 @@ class F_projectsViewSet(viewsets.ModelViewSet):
 @permission_classes([permissions.IsAuthenticated])
 def me(request, version):
     """The logged-in user's own account and profile."""
-    serializer = MeSerializer
+    serializer = MeSerializer(request.user)
     return Response(serializer.data)
